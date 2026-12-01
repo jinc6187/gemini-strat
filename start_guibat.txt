@@ -1,0 +1,30 @@
+@echo off
+chcp 65001 >nul
+setlocal
+
+cd /d "%~dp0"
+
+if exist ".venv\Scripts\activate.bat" (
+    call ".venv\Scripts\activate.bat"
+) else if exist "venv\Scripts\activate.bat" (
+    call "venv\Scripts\activate.bat"
+)
+
+where python >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [오류] Python을 찾을 수 없습니다. Python 설치 및 환경변수를 확인해 주세요.
+    pause
+    exit /b 1
+)
+
+python -c "import customtkinter" >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [안내] customtkinter 패키지가 없어 설치를 시도합니다...
+    pip install -r requirements.txt
+)
+
+python "foundry_postproc_gui.py"
+if %errorlevel% neq 0 (
+    echo [오류] 프로그램 실행 중 문제가 발생했습니다.
+    pause
+)
